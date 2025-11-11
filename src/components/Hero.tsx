@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import heroImage from "@/assets/hero-notes.jpg";
-import SignUpDialog from "./SignUpDialog";
 import DemoDialog from "./DemoDialog";
 
 const Hero = () => {
-  const [signUpOpen, setSignUpOpen] = useState(false);
+  const navigate = useNavigate();
   const [demoOpen, setDemoOpen] = useState(false);
 
   return (
@@ -35,7 +35,7 @@ const Hero = () => {
                 variant="hero"
                 size="lg"
                 className="text-base"
-                onClick={() => setSignUpOpen(true)}
+                onClick={() => navigate("/notes")}
               >
                 Start Taking Notes Free
                 <ArrowRight className="w-5 h-5" />
@@ -80,12 +80,6 @@ const Hero = () => {
       </div>
     </section>
 
-    <SignUpDialog
-      open={signUpOpen}
-      onOpenChange={setSignUpOpen}
-      mode="signup"
-      onSignInSuccess={() => {}}
-    />
     <DemoDialog open={demoOpen} onOpenChange={setDemoOpen} />
   </>
   );

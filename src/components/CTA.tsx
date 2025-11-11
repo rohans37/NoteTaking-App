@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import SignUpDialog from "./SignUpDialog";
+import { useNavigate } from "react-router-dom";
 import DemoDialog from "./DemoDialog";
 
 const CTA = () => {
-  const [signUpOpen, setSignUpOpen] = useState(false);
+  const navigate = useNavigate();
   const [demoOpen, setDemoOpen] = useState(false);
 
   return (
@@ -25,7 +25,7 @@ const CTA = () => {
               <Button 
                 size="lg" 
                 className="bg-background text-foreground hover:bg-background/90 shadow-medium text-base"
-                onClick={() => setSignUpOpen(true)}
+                onClick={() => navigate("/notes")}
               >
                 Start Free Trial
                 <ArrowRight className="w-5 h-5" />
@@ -47,12 +47,6 @@ const CTA = () => {
       </div>
     </section>
 
-    <SignUpDialog
-      open={signUpOpen}
-      onOpenChange={setSignUpOpen}
-      mode="signup"
-      onSignInSuccess={() => {}}
-    />
     <DemoDialog open={demoOpen} onOpenChange={setDemoOpen} />
   </>
   );
