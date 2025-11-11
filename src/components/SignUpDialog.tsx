@@ -15,15 +15,17 @@ interface SignUpDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   mode: "signup" | "signin";
+  onSignInSuccess: (email: string) => void;
 }
 
-const SignUpDialog = ({ open, onOpenChange, mode }: SignUpDialogProps) => {
+const SignUpDialog = ({ open, onOpenChange, mode, onSignInSuccess }: SignUpDialogProps) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const { toast } = useToast();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    onSignInSuccess(email);
     toast({
       title: mode === "signup" ? "Account Created!" : "Welcome Back!",
       description: `You've successfully ${mode === "signup" ? "signed up" : "signed in"} with ${email}`,

@@ -84,6 +84,7 @@ const Hero = () => {
       open={signUpOpen}
       onOpenChange={setSignUpOpen}
       mode="signup"
+      onSignInSuccess={() => {}}
     />
     <DemoDialog open={demoOpen} onOpenChange={setDemoOpen} />
   </>

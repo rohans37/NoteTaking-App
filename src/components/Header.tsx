@@ -1,11 +1,19 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { FileText } from "lucide-react";
+import { FileText, LogOut } from "lucide-react";
 import SignUpDialog from "./SignUpDialog";
 
 const Header = () => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogMode, setDialogMode] = useState<"signup" | "signin">("signup");
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    const storedEmail = localStorage.getItem("userEmail");
+    if (storedEmail) {
+      setUserEmail(storedEmail);
+    }
+  }, []);
 
   const handleSignIn = () => {
     setDialogMode("signin");
@@ -15,6 +23,16 @@ const Header = () => {
   const handleGetStarted = () => {
     setDialogMode("signup");
     setDialogOpen(true);
+  };
+
+  const handleSignInSuccess = (email: string) => {
+    setUserEmail(email);
+    localStorage.setItem("userEmail", email);
+  };
+
+  const handleLogout = () => {
+    setUserEmail(null);
+    localStorage.removeItem("userEmail");
   };
 
   return (
@@ -42,12 +60,24 @@ const Header = () => {
             </div>
 
             <div className="flex items-center gap-3">
-              <Button variant="ghost" size="sm" onClick={handleSignIn}>
-                Sign In
-              </Button>
-              <Button variant="hero" size="sm" onClick={handleGetStarted}>
-                Get Started
-              </Button>
+              {userEmail ? (
+                <>
+                  <span className="text-sm text-foreground">{userEmail}</span>
+                  <Button variant="ghost" size="sm" onClick={handleLogout}>
+                    <LogOut className="w-4 h-4 mr-2" />
+                    Logout
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button variant="ghost" size="sm" onClick={handleSignIn}>
+                    Sign In
+                  </Button>
+                  <Button variant="hero" size="sm" onClick={handleGetStarted}>
+                    Get Started
+                  </Button>
+                </>
+              )}
             </div>
           </div>
         </nav>
@@ -57,6 +87,7 @@ const Header = () => {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         mode={dialogMode}
+        onSignInSuccess={handleSignInSuccess}
       />
     </>
   );
