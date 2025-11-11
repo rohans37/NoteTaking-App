@@ -1,9 +1,16 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import SignUpDialog from "./SignUpDialog";
+import DemoDialog from "./DemoDialog";
 
 const CTA = () => {
+  const [signUpOpen, setSignUpOpen] = useState(false);
+  const [demoOpen, setDemoOpen] = useState(false);
+
   return (
-    <section className="py-20 px-6">
+    <>
+      <section id="cta" className="py-20 px-6">
       <div className="container mx-auto">
         <div className="relative rounded-3xl overflow-hidden">
           <div className="absolute inset-0 bg-gradient-hero opacity-90" />
@@ -18,6 +25,7 @@ const CTA = () => {
               <Button 
                 size="lg" 
                 className="bg-background text-foreground hover:bg-background/90 shadow-medium text-base"
+                onClick={() => setSignUpOpen(true)}
               >
                 Start Free Trial
                 <ArrowRight className="w-5 h-5" />
@@ -26,6 +34,7 @@ const CTA = () => {
                 variant="outline" 
                 size="lg"
                 className="border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 text-base"
+                onClick={() => setDemoOpen(true)}
               >
                 Schedule Demo
               </Button>
@@ -37,6 +46,14 @@ const CTA = () => {
         </div>
       </div>
     </section>
+
+    <SignUpDialog
+      open={signUpOpen}
+      onOpenChange={setSignUpOpen}
+      mode="signup"
+    />
+    <DemoDialog open={demoOpen} onOpenChange={setDemoOpen} />
+  </>
   );
 };
 

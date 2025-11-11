@@ -1,10 +1,17 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
 import heroImage from "@/assets/hero-notes.jpg";
+import SignUpDialog from "./SignUpDialog";
+import DemoDialog from "./DemoDialog";
 
 const Hero = () => {
+  const [signUpOpen, setSignUpOpen] = useState(false);
+  const [demoOpen, setDemoOpen] = useState(false);
+
   return (
-    <section className="pt-32 pb-20 px-6">
+    <>
+      <section className="pt-32 pb-20 px-6">
       <div className="container mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
@@ -24,11 +31,21 @@ const Hero = () => {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button variant="hero" size="lg" className="text-base">
+              <Button
+                variant="hero"
+                size="lg"
+                className="text-base"
+                onClick={() => setSignUpOpen(true)}
+              >
                 Start Taking Notes Free
                 <ArrowRight className="w-5 h-5" />
               </Button>
-              <Button variant="outline" size="lg" className="text-base">
+              <Button
+                variant="outline"
+                size="lg"
+                className="text-base"
+                onClick={() => setDemoOpen(true)}
+              >
                 Watch Demo
               </Button>
             </div>
@@ -62,6 +79,14 @@ const Hero = () => {
         </div>
       </div>
     </section>
+
+    <SignUpDialog
+      open={signUpOpen}
+      onOpenChange={setSignUpOpen}
+      mode="signup"
+    />
+    <DemoDialog open={demoOpen} onOpenChange={setDemoOpen} />
+  </>
   );
 };
 
